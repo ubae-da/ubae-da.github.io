@@ -6,9 +6,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Abu Ubaeda | Materials Science &amp; Engineering Student, University of Rajshahi</title>
   <meta name="description" content="Portfolio of Abu Ubaeda, B.Sc. Engineering student in Materials Science and Engineering at the University of Rajshahi, Bangladesh. Coursework, skills, certifications and contact.">
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://ubae-da.github.io/" />
+
+  <!-- Open Graph & Social Metadata for Search and Link Previews -->
   <meta property="og:title" content="Abu Ubaeda | Materials Science &amp; Engineering Student">
   <meta property="og:description" content="B.Sc. Engineering student at the University of Rajshahi. Coursework, skills and certifications.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ubae-da.github.io/">
+  <meta property="og:site_name" content="Abu Ubaeda">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Structured Data (JSON-LD) to Help Search Engines Understand Identity & Site -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Abu Ubaeda",
+      "url": "https://ubae-da.github.io/",
+      "jobTitle": "Undergraduate Student in Materials Science and Engineering",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Rajshahi",
+        "url": "https://www.ru.ac.bd/mse/"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rajshahi",
+        "addressCountry": "BD"
+      },
+      "sameAs": [
+        "https://github.com/ubae-da",
+        "https://linkedin.com/in/abu-ubaeda",
+        "https://scholar.google.com/citations?hl=en&user=nZJHxyAAAAAJ",
+        "https://www.researchgate.net/profile/Abu-Ubaeda"
+      ]
+    }
+  </script>
+
   <!-- Atomic Model Favicon (Adaptive Light/Dark SVG) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cstyle%3E.orbit%7Bstroke:%230ea5a0;stroke-width:1.8;fill:none%7D.core%7Bfill:%230ea5a0%7D.dot%7Bfill:%232be4dd%7D@media(prefers-color-scheme:dark)%7B.orbit%7Bstroke:%2318d8d1%7D.core%7Bfill:%2318d8d1%7D.dot%7Bfill:%23ffffff%7D%7D%3C/style%3E%3Cellipse class='orbit' cx='16' cy='16' rx='14' ry='5.5' transform='rotate(30 16 16)'/%3E%3Cellipse class='orbit' cx='16' cy='16' rx='14' ry='5.5' transform='rotate(90 16 16)'/%3E%3Cellipse class='orbit' cx='16' cy='16' rx='14' ry='5.5' transform='rotate(150 16 16)'/%3E%3Ccircle class='core' cx='16' cy='16' r='3.2'/%3E%3Ccircle class='dot' cx='29' cy='16' r='1.5' transform='rotate(30 16 16)'/%3E%3Ccircle class='dot' cx='29' cy='16' r='1.5' transform='rotate(90 16 16)'/%3E%3Ccircle class='dot' cx='29' cy='16' r='1.5' transform='rotate(150 16 16)'/%3E%3C/svg%3E">
   <link rel="alternate icon" href="favicon.svg" type="image/svg+xml">
@@ -2700,216 +2735,246 @@
   </footer>
 
   <script>
-    /* Mobile Menu Drawer Toggle */
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileDrawer = document.getElementById('mobile-drawer');
-    const mobileBackdrop = document.getElementById('mobile-backdrop');
-    const menuIconOpen = document.getElementById('menu-icon-open');
-    const menuIconClose = document.getElementById('menu-icon-close');
+    try {
+      /* Mobile Menu Drawer Toggle */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const mobileBackdrop = document.getElementById('mobile-backdrop');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
 
-    function setMobileMenu(open) {
-      mobileDrawer.classList.toggle('open', open);
-      mobileBackdrop.classList.toggle('open', open);
-      mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      mobileMenuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      menuIconOpen.style.display = open ? 'none' : 'block';
-      menuIconClose.style.display = open ? 'block' : 'none';
-      document.body.style.overflow = open ? 'hidden' : '';
-    }
-
-    mobileMenuBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setMobileMenu(!mobileDrawer.classList.contains('open'));
-    });
-
-    mobileBackdrop.addEventListener('click', () => setMobileMenu(false));
-
-    mobileDrawer.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => setMobileMenu(false));
-    });
-
-    /* Close mobile menu automatically on desktop resize */
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 960 && mobileDrawer.classList.contains('open')) {
-        setMobileMenu(false);
+      function setMobileMenu(open) {
+        if (!mobileDrawer || !mobileBackdrop || !mobileMenuBtn) return;
+        mobileDrawer.classList.toggle('open', open);
+        mobileBackdrop.classList.toggle('open', open);
+        mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileMenuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        if (menuIconOpen) menuIconOpen.style.display = open ? 'none' : 'block';
+        if (menuIconClose) menuIconClose.style.display = open ? 'block' : 'none';
+        document.body.style.overflow = open ? 'hidden' : '';
       }
-    });
 
-    /* Active Section Scroll Spy */
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('#desktop-nav a, #mobile-drawer a');
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setMobileMenu(!mobileDrawer.classList.contains('open'));
+        });
+      }
 
-    function updateActiveNav() {
-      const scrollPos = window.scrollY + 120;
-      let currentId = '';
+      if (mobileBackdrop) {
+        mobileBackdrop.addEventListener('click', () => setMobileMenu(false));
+      }
 
-      sections.forEach(sec => {
-        if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
-          currentId = sec.getAttribute('id');
+      if (mobileDrawer) {
+        mobileDrawer.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => setMobileMenu(false));
+        });
+      }
+
+      /* Close mobile menu automatically on desktop resize */
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 960 && mobileDrawer && mobileDrawer.classList.contains('open')) {
+          setMobileMenu(false);
         }
       });
 
-      if (currentId) {
-        navLinks.forEach(link => {
-          const href = link.getAttribute('href').replace('#', '');
-          link.classList.toggle('active', href === currentId);
-        });
-      }
-    }
+      /* Active Section Scroll Spy */
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('#desktop-nav a, #mobile-drawer a');
 
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
-    updateActiveNav();
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + 120;
+        let currentId = '';
 
-    /* Dark Mode Toggle */
-    const themeToggleBtn = document.getElementById('theme-toggle-btn');
-    const htmlEl = document.documentElement;
-
-    const savedTheme = localStorage.getItem('site-theme') || 'light';
-    htmlEl.setAttribute('data-theme', savedTheme);
-
-    themeToggleBtn.addEventListener('click', () => {
-      const current = htmlEl.getAttribute('data-theme');
-      const nextTheme = current === 'dark' ? 'light' : 'dark';
-      htmlEl.setAttribute('data-theme', nextTheme);
-      localStorage.setItem('site-theme', nextTheme);
-    });
-
-    /* Skills Tab Switcher */
-    const skillsTabs = document.querySelectorAll('.skills-tab');
-    const skillsPanels = document.querySelectorAll('.skills-panel');
-
-    skillsTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const target = tab.getAttribute('data-tab');
-
-        skillsTabs.forEach(t => {
-          t.classList.toggle('active', t === tab);
-          t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
-        });
-
-        skillsPanels.forEach(panel => {
-          const isTarget = panel.getAttribute('data-panel') === target;
-          panel.classList.toggle('active', isTarget);
-          if (isTarget) {
-            panel.querySelectorAll('.sr').forEach(el => el.classList.add('visible'));
+        sections.forEach(sec => {
+          if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+            currentId = sec.getAttribute('id');
           }
         });
-      });
-    });
 
-    /* Course Syllabus Modal Functionality */
-    const courseModal = document.getElementById('courseModal');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalTopics = document.getElementById('modalTopics');
-    const modalCloseBtn = document.getElementById('modalCloseBtn');
-
-    document.querySelectorAll('.btn-details').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const name = btn.getAttribute('data-name');
-        const topicsStr = btn.getAttribute('data-topics') || '';
-        const topicsArr = topicsStr.split(',').map(t => t.trim()).filter(Boolean);
-
-        modalTitle.textContent = name;
-        modalTopics.innerHTML = '';
-        topicsArr.forEach(topic => {
-          const span = document.createElement('span');
-          span.className = 'topic-tag';
-          span.textContent = topic;
-          modalTopics.appendChild(span);
-        });
-
-        courseModal.classList.add('open');
-      });
-    });
-
-    function closeModal() {
-      courseModal.classList.remove('open');
-    }
-
-    modalCloseBtn.addEventListener('click', closeModal);
-    courseModal.addEventListener('click', (e) => {
-      if (e.target === courseModal) closeModal();
-    });
-
-    /* Certificate Lightbox Modal Functionality */
-    const certModal = document.getElementById('certModal');
-    const certModalTitle = document.getElementById('certModalTitle');
-    const certModalImg = document.getElementById('certModalImg');
-    const certModalIssuer = document.getElementById('certModalIssuer');
-    const certModalCloseBtn = document.getElementById('certModalCloseBtn');
-
-    function openCertModal(trigger) {
-      const src = trigger.getAttribute('data-cert-src');
-      const title = trigger.getAttribute('data-cert-title') || 'Certificate';
-      const issuer = trigger.getAttribute('data-cert-issuer') || '';
-
-      if (!src) return;
-      certModalTitle.textContent = title;
-      certModalImg.src = src;
-      certModalImg.alt = title;
-      certModalIssuer.textContent = issuer;
-      certModal.classList.add('open');
-    }
-
-    function closeCertModal() {
-      certModal.classList.remove('open');
-    }
-
-    document.querySelectorAll('[data-cert-src]').forEach(el => {
-      el.addEventListener('click', () => openCertModal(el));
-      el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openCertModal(el);
+        if (currentId) {
+          navLinks.forEach(link => {
+            const href = link.getAttribute('href').replace('#', '');
+            link.classList.toggle('active', href === currentId);
+          });
         }
-      });
-    });
-
-    certModalCloseBtn.addEventListener('click', closeCertModal);
-    certModal.addEventListener('click', (e) => {
-      if (e.target === certModal) closeCertModal();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (courseModal.classList.contains('open')) closeModal();
-        if (certModal.classList.contains('open')) closeCertModal();
       }
-    });
 
-    const revealObserver = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
 
-            const fill = entry.target.querySelector('.lang-fill');
-            if (fill) {
-              const targetWidth = fill.getAttribute('data-width') || '0%';
-              setTimeout(() => { fill.style.width = targetWidth; }, 200);
+      /* Dark Mode Toggle */
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const htmlEl = document.documentElement;
+
+      let savedTheme = 'light';
+      try {
+        savedTheme = localStorage.getItem('site-theme') || 'light';
+      } catch (_) {
+        savedTheme = 'light';
+      }
+      htmlEl.setAttribute('data-theme', savedTheme);
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const current = htmlEl.getAttribute('data-theme');
+          const nextTheme = current === 'dark' ? 'light' : 'dark';
+          htmlEl.setAttribute('data-theme', nextTheme);
+          try {
+            localStorage.setItem('site-theme', nextTheme);
+          } catch (_) {
+            /* ignore storage errors in restricted contexts */
+          }
+        });
+      }
+
+      /* Skills Tab Switcher */
+      const skillsTabs = document.querySelectorAll('.skills-tab');
+      const skillsPanels = document.querySelectorAll('.skills-panel');
+
+      skillsTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-tab');
+
+          skillsTabs.forEach(t => {
+            t.classList.toggle('active', t === tab);
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+          });
+
+          skillsPanels.forEach(panel => {
+            const isTarget = panel.getAttribute('data-panel') === target;
+            panel.classList.toggle('active', isTarget);
+            if (isTarget) {
+              panel.querySelectorAll('.sr').forEach(el => el.classList.add('visible'));
             }
-
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
-    );
-
-    document.querySelectorAll('.sr').forEach(el => revealObserver.observe(el));
-
-    /* Course accordion: only one card can be expanded at a time */
-    document.querySelectorAll('.course-accordion').forEach(group => {
-      const items = group.querySelectorAll(':scope > .accordion-item');
-      items.forEach(item => {
-        item.addEventListener('toggle', () => {
-          if (!item.open) return;
-          items.forEach(other => {
-            if (other !== item && other.open) other.open = false;
           });
         });
       });
-    });
+
+      /* Course Syllabus Modal Functionality */
+      const courseModal = document.getElementById('courseModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalTopics = document.getElementById('modalTopics');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+      document.querySelectorAll('.btn-details').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const name = btn.getAttribute('data-name');
+          const topicsStr = btn.getAttribute('data-topics') || '';
+          const topicsArr = topicsStr.split(',').map(t => t.trim()).filter(Boolean);
+
+          if (modalTitle) modalTitle.textContent = name;
+          if (modalTopics) {
+            modalTopics.innerHTML = '';
+            topicsArr.forEach(topic => {
+              const span = document.createElement('span');
+              span.className = 'topic-tag';
+              span.textContent = topic;
+              modalTopics.appendChild(span);
+            });
+          }
+
+          if (courseModal) courseModal.classList.add('open');
+        });
+      });
+
+      function closeModal() {
+        if (courseModal) courseModal.classList.remove('open');
+      }
+
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+      if (courseModal) {
+        courseModal.addEventListener('click', (e) => {
+          if (e.target === courseModal) closeModal();
+        });
+      }
+
+      /* Certificate Lightbox Modal Functionality */
+      const certModal = document.getElementById('certModal');
+      const certModalTitle = document.getElementById('certModalTitle');
+      const certModalImg = document.getElementById('certModalImg');
+      const certModalIssuer = document.getElementById('certModalIssuer');
+      const certModalCloseBtn = document.getElementById('certModalCloseBtn');
+
+      function openCertModal(trigger) {
+        const src = trigger.getAttribute('data-cert-src');
+        const title = trigger.getAttribute('data-cert-title') || 'Certificate';
+        const issuer = trigger.getAttribute('data-cert-issuer') || '';
+
+        if (!src || !certModal) return;
+        if (certModalTitle) certModalTitle.textContent = title;
+        if (certModalImg) {
+          certModalImg.src = src;
+          certModalImg.alt = title;
+        }
+        if (certModalIssuer) certModalIssuer.textContent = issuer;
+        certModal.classList.add('open');
+      }
+
+      function closeCertModal() {
+        if (certModal) certModal.classList.remove('open');
+      }
+
+      document.querySelectorAll('[data-cert-src]').forEach(el => {
+        el.addEventListener('click', () => openCertModal(el));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openCertModal(el);
+          }
+        });
+      });
+
+      if (certModalCloseBtn) certModalCloseBtn.addEventListener('click', closeCertModal);
+      if (certModal) {
+        certModal.addEventListener('click', (e) => {
+          if (e.target === certModal) closeCertModal();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (courseModal && courseModal.classList.contains('open')) closeModal();
+          if (certModal && certModal.classList.contains('open')) closeCertModal();
+        }
+      });
+
+      const revealObserver = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+
+              const fill = entry.target.querySelector('.lang-fill');
+              if (fill) {
+                const targetWidth = fill.getAttribute('data-width') || '0%';
+                setTimeout(() => { fill.style.width = targetWidth; }, 200);
+              }
+
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
+      );
+
+      document.querySelectorAll('.sr').forEach(el => revealObserver.observe(el));
+
+      /* Course accordion: only one card can be expanded at a time */
+      document.querySelectorAll('.course-accordion').forEach(group => {
+        const items = group.querySelectorAll(':scope > .accordion-item');
+        items.forEach(item => {
+          item.addEventListener('toggle', () => {
+            if (!item.open) return;
+            items.forEach(other => {
+              if (other !== item && other.open) other.open = false;
+            });
+          });
+        });
+      });
+    } catch (err) {
+      console.error('Initialization error:', err);
+    }
   </script>
 
 </body>
