@@ -134,7 +134,7 @@
       text-decoration: none;
     }
 
-    /* ── Top Horizontal Navigation Bar (Reference Inspired) ── */
+    /* ── Top Horizontal Navigation Bar ── */
     .navbar {
       position: fixed;
       top: 0;
@@ -161,7 +161,7 @@
       gap: 1.5rem;
     }
 
-    /* Brand Wordmark ("Abu Ubaeda." style with teal accent) */
+    /* Brand Wordmark */
     .nav-brand {
       font-family: var(--font-head);
       font-size: 1.25rem;
@@ -186,19 +186,19 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 1.75rem;
+      gap: 1.5rem;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.3rem;
       list-style: none;
     }
 
     .nav-links a {
       font-family: var(--font-body);
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 500;
       color: var(--ink);
       position: relative;
@@ -229,7 +229,7 @@
       width: 100%;
     }
 
-    /* Theme / Settings Toggle Button */
+    /* Theme Toggle Button */
     .nav-actions {
       display: flex;
       align-items: center;
@@ -410,10 +410,10 @@
 
     .section-heading {
       font-family: var(--font-head);
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 2.4rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.8rem;
       color: var(--ink);
       transition: color var(--t);
     }
@@ -683,6 +683,16 @@
       color: var(--muted);
       transition: color var(--t);
       text-align: justify;
+    }
+
+    .edu-detail a {
+      color: inherit;
+      font-weight: 500;
+      transition: color var(--t);
+    }
+
+    .edu-detail a:hover {
+      color: var(--accent);
     }
 
     .edu-tag {
@@ -1228,9 +1238,21 @@
     }
 
     .lang-flag {
-      font-size: 2.2rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-lt);
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
       line-height: 1;
+      transition: background var(--t), color var(--t), border-color var(--t);
     }
 
     .lang-info {
@@ -1576,6 +1598,7 @@
           <ul class="nav-links" id="desktop-nav">
             <li><a href="#about" class="active">About</a></li>
             <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#mse">Courses</a></li>
@@ -1626,6 +1649,7 @@
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
     <a href="#about" class="active">About</a>
     <a href="#education">Education</a>
+    <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
     <a href="#mse">MSE Courses</a>
@@ -1732,6 +1756,31 @@
                 Madrasah</a>, Dhaka</p>
             <p class="edu-detail">Dakhil (Science)</p>
             <span class="edu-tag">🏅 GPA 4.89</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-label">Experience</div>
+      <h2 class="section-heading">Work &amp; Teaching Experience</h2>
+
+      <div class="edu-list">
+
+        <!-- Udvash-Unmesh-Uttoron Education Family -->
+        <div class="edu-item sr sr-left">
+          <span class="edu-year">Oct 2025 · 1 mo</span>
+          <div>
+            <a href="https://udvash-unmesh.com/" target="_blank" rel="noopener" aria-label="Udvash-Unmesh-Uttoron Education Family Website">
+              <img class="edu-logo" src="udvash.jpg" alt="Udvash-Unmesh-Uttoron Education Family logo"
+                onerror="this.style.display='none'; this.onerror=null;">
+            </a>
+            <p class="edu-name"><a href="https://udvash-unmesh.com/" target="_blank" rel="noopener">Q&amp;A Teacher</a></p>
+            <p class="edu-detail"><a href="https://udvash-unmesh.com/" target="_blank" rel="noopener">Udvash-Unmesh-Uttoron Education Family</a> · Freelance</p>
+            <span class="edu-tag">🌐 Remote</span>
           </div>
         </div>
 
@@ -2485,7 +2534,7 @@
       <div class="lang-grid">
 
         <div class="lang-card sr sr-scale">
-          <div class="lang-flag">🇧🇩</div>
+          <div class="lang-flag" aria-hidden="true">বাং</div>
           <div class="lang-info">
             <p class="lang-name">Bangla</p>
             <p class="lang-level">Native</p>
@@ -2496,7 +2545,7 @@
         </div>
 
         <div class="lang-card sr sr-scale d1">
-          <div class="lang-flag">🇬🇧</div>
+          <div class="lang-flag" aria-hidden="true">En</div>
           <div class="lang-info">
             <p class="lang-name">English</p>
             <p class="lang-level">Professional</p>
@@ -2507,7 +2556,7 @@
         </div>
 
         <div class="lang-card sr sr-scale d2">
-          <div class="lang-flag">🇸🇦</div>
+          <div class="lang-flag" aria-hidden="true">ع</div>
           <div class="lang-info">
             <p class="lang-name">Arabic</p>
             <p class="lang-level">Basic</p>
